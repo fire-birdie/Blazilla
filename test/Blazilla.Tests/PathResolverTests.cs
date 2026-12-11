@@ -632,13 +632,13 @@ public class PathResolverTests
         {
             Employees =
             [
-                new Models.TrackingEmployee { FirstName = "Alice", HomeAddress = new() { City = "New York" } },
-                new Models.TrackingEmployee { FirstName = "Eve", HomeAddress = targetAddress },
+                new TrackingEmployee { FirstName = "Alice", HomeAddress = new() { City = "New York" } },
+                new TrackingEmployee { FirstName = "Eve", HomeAddress = targetAddress },
             ]
         };
 
         company.Departments.Add(
-            new Models.DepartmentWithNavigationProperty()
+            new DepartmentWithNavigationProperty()
             {
                 Name = "R&D",
 
@@ -648,7 +648,7 @@ public class PathResolverTests
 
         // WARNING: Stepping through the code while TrackingEnabled == true might cause the debugger to read the property and skew the results.
         foreach (var employee in company.Employees
-            .Cast<Models.TrackingEmployee>())
+            .Cast<TrackingEmployee>())
         {
             employee.TrackingEnabled = true;
         }
@@ -658,7 +658,7 @@ public class PathResolverTests
 
         // Assert
         foreach (var employee in company.Employees
-            .Cast<Models.TrackingEmployee>())
+            .Cast<TrackingEmployee>())
         {
             employee.TrackingEnabled = false;
         }
@@ -667,7 +667,7 @@ public class PathResolverTests
         result.Should().Be("Employees[1].HomeAddress.City");
 
         company.Employees.Should().AllSatisfy(
-            employee => employee.As<Models.TrackingEmployee>().HomeAddressReadCount.Should().BeLessThanOrEqualTo(1));
+            employee => employee.As<TrackingEmployee>().HomeAddressReadCount.Should().BeLessThanOrEqualTo(1));
     }
 
     [Fact]

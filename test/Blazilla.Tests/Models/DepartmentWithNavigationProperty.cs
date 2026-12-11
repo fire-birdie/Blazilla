@@ -1,5 +1,3 @@
-using BlazorShared.Models;
-
 namespace Blazilla.Tests.Models;
 
 public record DepartmentWithNavigationProperty :
